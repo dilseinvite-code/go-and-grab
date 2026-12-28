@@ -1,0 +1,3 @@
+@import url("/assets/navbar-v15.css");
+/* Clean image presentation across all pages; retain explanatory copy outside images. */
+.home-photo>figcaption,.inner-grid figure>figcaption,.story-grid figure>figcaption,.store-picture .credit,.gallery-grid figcaption>span{display:none!important}

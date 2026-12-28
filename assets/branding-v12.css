@@ -1,0 +1,11 @@
+@import url("/assets/responsive-v11.css");
+/* Official customer-supplied logo: keep the exact original 455 x 104 artwork. */
+header .logo,footer .logo,.transition .logo{position:relative;display:inline-block;flex-shrink:0;aspect-ratio:455/104;height:auto;background:url("/assets/official-logo.webp") no-repeat center center / contain;line-height:1;letter-spacing:0}
+header .logo{width:clamp(168px,16vw,235px)}
+footer .logo{width:min(280px,100%);max-width:100%}
+.transition .logo{width:min(455px,78vw);max-width:100%;height:auto;background-size:contain}
+header .logo>span,footer .logo>span,.transition .logo>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+header .logo:focus-visible,footer .logo:focus-visible{outline-offset:4px}
+@media(max-width:1050px){header .logo{width:220px;max-width:calc(100% - 60px)}}
+@media(max-width:600px){header .logo{width:min(205px,62vw)}footer .logo{width:min(255px,100%)}}
+@media(max-width:360px){header .logo{width:min(185px,60vw)}}

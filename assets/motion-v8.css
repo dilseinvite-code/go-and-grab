@@ -1,0 +1,65 @@
+@import url("/assets/base.css");
+main img{max-width:100%;object-fit:contain;object-position:center;transform:none!important;display:block}
+.home-photo,.inner-grid figure,.story-grid figure,.store-picture,.category-image,.gallery-button{background:#eeefe9;overflow:hidden}
+.home-photo{background:#202420}
+.home-photo img,.inner-grid figure img,.story-grid figure img,.store-picture img,.gallery-button img{width:100%;height:auto!important;aspect-ratio:3/2;object-fit:contain}
+.category-image img,.category-strip img{width:100%;height:auto!important;aspect-ratio:2/1;object-fit:contain}
+.category-strip img{background:#f1f2ed}
+main img:is([src$="/snack.webp"],[src$="/drinks.webp"],[src$="/chocolate.webp"],[src$="/bakery.webp"],[src$="/essentials.webp"]){width:100%;height:auto!important;aspect-ratio:5/2!important;object-fit:contain!important;transform:none!important}
+.gallery-grid{align-items:start}.gallery-button{width:100%;height:auto!important;aspect-ratio:auto!important}
+.category-image,.category-strip a{height:auto}
+dialog img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#141614}
+.store-picture:hover img,.category-image:hover img,.category-strip a:hover img,.gallery-button:hover img{transform:none!important}
+main img{transition:none!important}
+:root{--gg-ease:cubic-bezier(.22,1,.36,1);--gg-fast:180ms;--gg-medium:420ms;--gg-slow:650ms}
+html{scroll-padding-top:90px}
+.transition{display:none!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:gg-page-out 150ms ease-out both}
+::view-transition-new(root){animation:gg-page-in 350ms var(--gg-ease) both}
+::view-transition-group(root){animation-duration:350ms}
+@keyframes gg-page-out{to{opacity:0;transform:translateX(-6px)}}
+@keyframes gg-page-in{from{opacity:.85;transform:translateX(10px)}to{opacity:1;transform:none}}
+header{transition:box-shadow .25s ease,background .25s ease;view-transition-name:gg-header}
+header.gg-scrolled{box-shadow:0 8px 24px #0002}
+::view-transition-group(gg-header){animation-duration:180ms}
+::view-transition-old(gg-header),::view-transition-new(gg-header){animation-duration:180ms}
+.progress{transition:width 90ms linear}
+nav a:before{position:absolute;content:"";height:2px;background:var(--lime);left:0;right:0;bottom:14px;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--gg-ease)}
+nav a:hover:before,nav a:focus-visible:before{transform:scaleX(1)}
+.gg-hero-in{animation:gg-hero 650ms var(--gg-ease) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-hero{from{translate:0 20px;opacity:.78}to{translate:0 0;opacity:1}}
+.gg-photo-in{animation:gg-photo 620ms var(--gg-ease) both}
+@keyframes gg-photo{from{translate:12px 0;opacity:.84}to{translate:0 0;opacity:1}}
+.gg-section-in{animation:gg-section 560ms var(--gg-ease) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-section{from{translate:0 16px;opacity:.88}to{translate:0 0;opacity:1}}
+.gg-card-in{animation:gg-card 480ms var(--gg-ease) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-card{from{translate:0 12px;opacity:.9}to{translate:0 0;opacity:1}}
+.gg-filter-in{animation:gg-filter 300ms var(--gg-ease) both}
+@keyframes gg-filter{from{translate:0 6px;opacity:.83}to{translate:0 0;opacity:1}}
+.btn{position:relative;transition:transform 220ms var(--gg-ease),background 180ms ease,box-shadow 220ms ease,color 180ms ease}
+.btn .ico{transition:transform 220ms var(--gg-ease)}
+.btn:active{transform:translateY(0) scale(.98)}
+.store-card,.category-card,.category-strip a,.gallery-grid figure,.contact-grid article{transition:transform 320ms var(--gg-ease),box-shadow 320ms var(--gg-ease),border-color 220ms ease}
+.store-picture,.category-image,.gallery-button{position:relative;isolation:isolate}
+.store-picture:after,.category-image:after,.gallery-button:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 22%,#ffffff12 48%,transparent 75%);opacity:0;pointer-events:none;transition:opacity 240ms ease}
+.category-strip b{transition:transform 220ms var(--gg-ease)}
+@media(hover:hover) and (pointer:fine){
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #13171120}
+.btn:hover .ico{transform:translate(2px,-2px)}
+.store-card:hover,.category-card:hover,.category-strip a:hover,.gallery-grid figure:hover,.contact-grid article:hover{transform:translateY(-5px);box-shadow:0 15px 35px #171b1212;border-color:#bad581}
+.store-picture:hover:after,.category-image:hover:after,.gallery-button:hover:after{opacity:1}
+.category-strip a:hover b{transform:translate(2px,-2px)}
+}
+.filters button{transition:background 180ms ease,border-color 180ms ease,transform 180ms var(--gg-ease)}
+.filters button:active{transform:scale(.96)}
+.faq summary span{transition:transform 200ms var(--gg-ease)}
+.faq details[open] p{animation:gg-answer 240ms var(--gg-ease) both}
+@keyframes gg-answer{from{translate:0 -5px;opacity:.7}to{translate:0 0;opacity:1}}
+dialog[open]{animation:gg-dialog 260ms var(--gg-ease) both}
+dialog[open]::backdrop{animation:gg-backdrop 200ms ease both}
+@keyframes gg-dialog{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gg-backdrop{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){nav.open{animation:gg-menu 220ms var(--gg-ease) both;max-height:calc(100dvh - 70px);overflow:auto}nav a:before{display:none}}
+@keyframes gg-menu{from{translate:0 -8px;opacity:.7}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;translate:none!important}::view-transition-old(root),::view-transition-new(root),::view-transition-group(root),::view-transition-group(gg-header){animation:none!important}.transition{display:none!important}}

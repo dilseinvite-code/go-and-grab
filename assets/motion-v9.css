@@ -1,0 +1,62 @@
+@import url("/assets/motion-v8.css");
+/* V9: brand choreography, retaining V7 image fit and V8 layout. */
+:root{--gg-expo:cubic-bezier(.16,1,.3,1);--gg-wipe:cubic-bezier(.76,0,.24,1);--gg-hero-delay:0ms}
+@view-transition{navigation:none}
+header{view-transition-name:none}
+.transition{display:grid!important;visibility:hidden;position:fixed;inset:0;z-index:10000;place-items:center;background:#121412;pointer-events:none;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.transition .logo{color:#fff!important;font-size:clamp(44px,6.6vw,102px);font-weight:1000;letter-spacing:-.045em;transform:none;opacity:1;position:relative;z-index:2}
+.transition .logo b{color:var(--lime)!important}
+.transition .logo .speed i{background:var(--lime)}
+.transition .slash{height:130%;width:40px;right:0;top:-15%;background:var(--lime);box-shadow:50px 0 0 var(--lime);transform:skew(-20deg)}
+.transition.gg-cover{visibility:visible;pointer-events:auto;animation:gg-cover 260ms var(--gg-wipe) both}
+.transition.gg-cover .logo{animation:gg-mark 260ms var(--gg-expo) both}
+.transition.gg-uncover{visibility:visible;pointer-events:auto;animation:gg-uncover 580ms var(--gg-wipe) both}
+.transition.gg-uncover .logo{animation:gg-mark-out 580ms ease both}
+@keyframes gg-cover{from{clip-path:polygon(100% 0,100% 0,100% 100%,120% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes gg-uncover{0%,23%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 0,0 0,0 100%,-22% 100%)}}
+@keyframes gg-mark{from{opacity:.35;transform:translateX(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gg-mark-out{0%,32%{opacity:1;transform:none}100%{opacity:.15;transform:translateX(-30px) scale(.98)}}
+.gg-brand-hero{animation:gg-brand-hero 850ms var(--gg-expo) both;animation-delay:calc(var(--gg-hero-delay) + var(--gg-delay,0ms))}
+@keyframes gg-brand-hero{from{translate:0 38px;opacity:.28;clip-path:inset(0 0 100% 0)}to{translate:0 0;opacity:1;clip-path:inset(0 0 0 0)}}
+.gg-brand-photo{animation:gg-brand-photo 1000ms var(--gg-expo) both;animation-delay:calc(var(--gg-hero-delay) + 90ms)}
+@keyframes gg-brand-photo{0%{clip-path:polygon(0 0,18% 0,0 100%,0 100%);translate:18px 0;opacity:.72}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);translate:0 0;opacity:1}}
+.gg-brand-heading{animation:gg-brand-heading 800ms var(--gg-expo) both}
+@keyframes gg-brand-heading{from{opacity:.55;translate:0 28px;clip-path:inset(0 0 85% 0)}to{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}}
+.gg-brand-reveal{animation:gg-brand-reveal 740ms var(--gg-expo) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-brand-reveal{from{translate:0 34px;opacity:.45}to{translate:0 0;opacity:1}}
+.gg-brand-card{animation:gg-brand-card 680ms var(--gg-expo) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-brand-card{from{translate:0 26px;opacity:.55}to{translate:0 0;opacity:1}}
+.gg-brand-side{animation:gg-brand-side 860ms var(--gg-expo) both}
+@keyframes gg-brand-side{from{translate:-28px 0;opacity:.55;clip-path:inset(0 100% 0 0)}to{translate:0 0;opacity:1;clip-path:inset(0 0 0 0)}}
+.gg-brand-filter{animation:gg-brand-filter 480ms var(--gg-expo) both;animation-delay:var(--gg-delay,0ms)}
+@keyframes gg-brand-filter{from{translate:0 16px;opacity:.5;scale:.985}to{translate:0 0;opacity:1;scale:1}}
+.gg-band-in{animation:gg-band-in 880ms var(--gg-expo) both}
+@keyframes gg-band-in{from{translate:0 20px;opacity:.5}to{translate:0 0;opacity:1}}
+.benefits .wrap>span{transition:background .25s ease,translate .35s var(--gg-expo)}
+.benefits .ico{transition:transform .4s var(--gg-expo)}
+.eyebrow i{transition:scale .4s var(--gg-expo);transform-origin:left center}
+.section-head:hover .eyebrow i{scale:1.3 1}
+.btn{overflow:hidden;isolation:isolate;transition:transform 320ms var(--gg-expo),box-shadow 320ms ease,background 220ms ease}
+.btn:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff55 48%,transparent 75%);transform:translateX(-130%) skew(-18deg);transition:transform 620ms var(--gg-expo);z-index:-1}
+.btn:hover:after{transform:translateX(130%) skew(-18deg)}
+.btn .ico{transition:transform .35s var(--gg-expo)}
+.btn:hover .ico{transform:translate(3px,-2px)}
+.store-card,.category-card,.category-strip a,.gallery-grid figure,.contact-grid article{transition:transform .45s var(--gg-expo),box-shadow .45s var(--gg-expo),border-color .25s ease;position:relative}
+.store-picture:after,.category-image:after,.gallery-button:after{background:linear-gradient(115deg,transparent 15%,#ffffff20 45%,transparent 75%);opacity:0;transform:translateX(-90%);transition:transform .7s var(--gg-expo),opacity .25s ease}
+@media(hover:hover) and (pointer:fine){
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 24px #14171425}
+.store-card:hover,.category-card:hover,.category-strip a:hover,.gallery-grid figure:hover,.contact-grid article:hover{transform:translateY(-7px);box-shadow:0 20px 42px #12141220;border-color:#a7cf38}
+.store-picture:hover:after,.category-image:hover:after,.gallery-button:hover:after{transform:translateX(90%);opacity:1}
+.benefits .wrap>span:hover{background:#fff3}.benefits span:hover .ico{transform:translateY(-4px) rotate(-7deg)}
+.category-strip a:hover b{transform:translate(4px,-4px)}
+}
+nav a:before{transition:transform .38s var(--gg-expo)}
+footer a:not(.logo){transition:color .2s,translate .3s var(--gg-expo)}
+footer a:not(.logo):hover{translate:4px 0}
+dialog[open]{animation:gg-lightbox 420ms var(--gg-expo) both}
+@keyframes gg-lightbox{from{opacity:.2;transform:translateY(22px) scale(.965)}to{opacity:1;transform:none}}
+.faq details[open] p{animation:gg-brand-filter .4s var(--gg-expo) both}
+@media(max-width:900px){nav.open{animation:gg-menu-premium 350ms var(--gg-expo) both}nav.open a{animation:gg-menu-item 420ms var(--gg-expo) both;animation-delay:calc(var(--gg-menu-i,0)*35ms)}}
+@keyframes gg-menu-premium{from{clip-path:inset(0 0 100% 0);opacity:.65}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes gg-menu-item{from{translate:-14px 0;opacity:.5}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.transition{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important;translate:none!important;clip-path:none!important}html{scroll-behavior:auto!important}}
