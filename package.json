@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js",
+    "build": "node scripts/build.mjs",
+    "lint": "node --check server.js && node --check scripts/build.mjs && node --check scripts/test.mjs && node --check assets/app.js",
+    "test": "node scripts/test.mjs",
     "start": "node server.js"
   },
   "dependencies": {

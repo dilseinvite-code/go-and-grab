@@ -21,15 +21,6 @@ const app = express();
 app.disable('x-powered-by');
 
 app.use(
-  '/assets/aistudio',
-  express.static(path.join(__dirname, 'public', 'assets', 'aistudio'), {
-    dotfiles: 'ignore',
-    fallthrough: true,
-    maxAge: '1h',
-  })
-);
-
-app.use(
   '/assets',
   express.static(path.join(__dirname, 'assets'), {
     dotfiles: 'ignore',
