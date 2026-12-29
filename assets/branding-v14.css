@@ -1,11 +1,11 @@
 @import url("/assets/branding-v12.css");
 /* Approved high resolution transparent brand artwork; keep proportions. */
-header .logo,footer .logo,.transition .logo{background:url("/assets/brand-lockup.webp") center/contain no-repeat;aspect-ratio:2105/605;height:auto;box-sizing:border-box;max-width:100%;flex-shrink:0;padding:0;margin:0;image-rendering:auto}
+header .logo,footer .logo,.transition .logo{background:url("/assets/brand-lockup.webp?v=4") center/contain no-repeat;aspect-ratio:2105/605;height:auto;box-sizing:border-box;max-width:100%;flex-shrink:0;padding:0;margin:0;image-rendering:auto}
 header .logo{width:clamp(190px,14vw,218px)}
 footer .logo{width:min(235px,100%)}
 .transition .logo{width:clamp(260px,27vw,440px);max-width:79vw;aspect-ratio:2105/605;background:none;display:flex;align-items:stretch;justify-content:center;gap:0}
 .transition .logo:before,.transition .logo:after{content:"";display:block;height:100%;flex-shrink:0;background-repeat:no-repeat;background-position:center;background-size:100% 100%;opacity:1}
-.transition .logo:before{width:28.50356%;background-image:url("/assets/brand-emblem.webp")}
+.transition .logo:before{width:28.50356%;background-image:url("/assets/brand-emblem.webp?v=4")}
 .transition .logo:after{width:71.49644%;background-image:url("/assets/brand-wordmark.webp")}
 .transition.gg-cover .logo:before{animation:gg-badge-enter 250ms cubic-bezier(.22,1,.36,1) both}
 .transition.gg-cover .logo:after{animation:gg-word-enter 240ms 20ms cubic-bezier(.22,1,.36,1) both}
